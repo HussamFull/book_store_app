@@ -1,31 +1,52 @@
+import 'package:book_store_app/core/networking/api_constant.dart';
 import 'package:dio/dio.dart';
-import 'package:dio_pretty_logger/dio_pretty_logger.dart';
+//import 'package:ecom/core/networking/api_constant.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class DioFactory {
-  static Dio ? dio;
-  static void init() {
-  //  if (dio == null) {
-      dio = Dio(
-        BaseOptions(
-         // baseUrl: 'https://api.example.com',
-        //  connectTimeout: ,
-         /* headers: {
-            'Content-Type': 'application/json',
-           },*/
-         // receiveTimeout: ,
-        ),
-      );
-      dio?.interceptors.add(
-        DioPrettyLogger(
-  showResponseHeader: true,   // also log response headers
-  showRequestBody: false,     // hide request bodies (e.g. to avoid logging passwords)
-  maxWidth: 120,              // wider terminal
-  maxListPrintLength: 5,      // show at most 5 list items
- // enabled: !kReleaseMode,     // explicit control
-)as Interceptor);
-  
+  static Dio? dio;
+  static const String tokenKey = "user_token";
+  static String? token;
+
+  static Future<void> init() async {
+    final pref = await SharedPreferences.getInstance();
+    token = pref.getString(tokenKey);
+
+    dio = Dio(BaseOptions(baseUrl: ApiConstant.baseUrl, 
+    headers: {
+      "Authorization":  "Bearer ${ApiConstant.token}  " 
+    },),);
+
+    dio!.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          if (token != null && token!.isNotEmpty) {
+            options.headers['token'] = token;
+          }
+          handler.next(options);
+        },
+      ),
+    );
+
+    dio?.interceptors.add(
+      LogInterceptor(
+        requestHeader: true,
+        requestBody: false,
+        responseHeader: true,
+        responseBody: true,
+      ),
+    );
   }
 
+  static Future<void> setToken(String value) async {
+    token = value;
+    final pref = await SharedPreferences.getInstance();
+    await pref.setString(tokenKey, value);
+  }
 
-  
+  static Future<void> clearToken() async {
+    token = null;
+    final pref = await SharedPreferences.getInstance();
+    await pref.remove(tokenKey);
+  }
 }
