@@ -35,11 +35,10 @@ class EcomarceApp extends StatelessWidget {
   }
 
   String startRoute(String? token) {
-    if (token == null) {
-      return Routes.onBoardingScreen; // Navigate to home screen if token exists
+    if (token == null || token.isEmpty) {
+      return Routes.onBoardingScreen; // Navigate to on-boarding screen if token is null or empty
     } else {
-      return Routes
-          .homeScreen; // Navigate to login screen if token is null or empty
+      return Routes.homeScreen; // Navigate to home screen if token exists
     }
   }
 }

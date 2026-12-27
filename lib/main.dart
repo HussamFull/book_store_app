@@ -36,6 +36,10 @@ Future<void> main() async {
 
       ]
   );
+  await DioFactory.init(); // Initialize DioFactory after SharedPreferences is ready
+  final String? token = DioFactory.token; // Retrieve the token from DioFactory
+
+  
   runApp(
     //MyApp(token: token),
     EasyLocalization(

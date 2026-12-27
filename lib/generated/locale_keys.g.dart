@@ -99,5 +99,6 @@ abstract class  LocaleKeys {
   static const see_all = 'see_all';
   static const filter = 'filter';
   static const sort_by = 'sort_by';
+  static const Hello_Register_to_get_started = 'Hello_Register_to_get_started';
 
 }
