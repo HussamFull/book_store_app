@@ -96,5 +96,8 @@
     "see_all": "عرض الكل",
     "filter": "تصفية",
     "sort_by": "ترتيب حسب",
-    "Hello_Register_to_get_started": "مرحباً! سجّل لتبدأ"
+    "Hello_Register_to_get_started": "مرحباً! سجّل لتبدأ",
+    "welcome_back_glad_to_see_you_again": "مرحباً بعودتك! سعيد برؤيتك مجدداً",
+    "Register_Now": "سجّل الآن",
+    "dont_have_account_?": "ليس لديك حساب؟"
 }

@@ -96,5 +96,8 @@
     "see_all": "Alle anzeigen",
     "filter": "Filtern",
     "sort_by": "Sortieren nach",
-    "Hello_Register_to_get_started": "Hallo! Registrieren Sie sich, um loszulegen"
+    "Hello_Register_to_get_started": "Hallo! Registrieren Sie sich, um loszulegen",
+    "welcome_back_glad_to_see_you_again": "Willkommen zurück! Schön, dich wiederzusehen",
+    "Register_Now": "Jetzt registrieren",
+    "dont_have_account_?": "Sie haben noch kein Konto?"
 }

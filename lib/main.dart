@@ -43,9 +43,9 @@ Future<void> main() async {
   runApp(
     //MyApp(token: token),
     EasyLocalization(
-      child:EcomarceApp(token: token),
       supportedLocales:  [Locale('en'), Locale('ar'), Locale('de')], 
-      path: 'assets/translations',)
+      path: 'assets/translations',
+      child:EcomarceApp(token: token),)
 
   );
 }

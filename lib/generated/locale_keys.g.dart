@@ -100,5 +100,8 @@ abstract class  LocaleKeys {
   static const filter = 'filter';
   static const sort_by = 'sort_by';
   static const Hello_Register_to_get_started = 'Hello_Register_to_get_started';
+  static const welcome_back_glad_to_see_you_again = 'welcome_back_glad_to_see_you_again';
+  static const Register_Now = 'Register_Now';
+  static const dont_have_account_? = 'dont_have_account_?';
 
 }

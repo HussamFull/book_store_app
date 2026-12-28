@@ -3,7 +3,6 @@ import 'package:book_store_app/Screen/auth/ui/login_screen.dart';
 import 'package:book_store_app/Screen/auth/ui/register_screen.dart';
 import 'package:book_store_app/Screen/on_boarding_screen/on_boarding_screen.dart';
 import 'package:book_store_app/core/routing/routes.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 

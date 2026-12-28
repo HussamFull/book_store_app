@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 class AppColor{
   static Color mainColor=Color(0xffBFA054);

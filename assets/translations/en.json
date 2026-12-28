@@ -96,5 +96,8 @@
     "see_all": "See All",
     "filter": "Filter",
     "sort_by": "Sort By",
-    "Hello_Register_to_get_started": "Hello! Register to get started"
+    "Hello_Register_to_get_started": "Hello! Register to get started",
+    "welcome_back_glad_to_see_you_again": "Welcome back! Glad to see you, Again!",
+    "Register_Now": "Register Now",
+    "dont_have_account_?": "Don't have an account?"
 }

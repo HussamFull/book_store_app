@@ -39,7 +39,8 @@ class AuthRepo {
   }
 
 
-// Repo ==> von Server 
+// Repo {Server } ==> Cubit ==> UI 
+// Login ==> von Server
   static Future<ApiResult<String>> login({
     required String email,
     required String password,
@@ -50,9 +51,12 @@ class AuthRepo {
         data: {"email": email, "password": password},
       );
 
+      // return ApiResult.success(token);
       final String token = response.data['token'];
       return ApiResult.success(token);
+      
     } on DioException catch (e) {
+      
       final message =
           e.response?.data?['message'] ?? e.message ?? "login failed";
       return ApiResult.error(message);
@@ -61,6 +65,11 @@ class AuthRepo {
     }
   }
 
+
+// Repo {Server } ==> Cubit ==> UI 
+
+
+//
   static Future<ApiResult<String>> forgetPassword({
     required String email,
   }) async {

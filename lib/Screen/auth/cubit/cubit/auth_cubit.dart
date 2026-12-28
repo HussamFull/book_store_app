@@ -37,12 +37,13 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-
+// Repo {Server} ==> Cubit ==> UI 
   // Login
 
   Future<void> login({required String email, required String password}) async {
     emit(AuthLoadingState());
     final result = await AuthRepo.login(email: email, password: password);
+   
     await result.when(
       success: (token) async {
         await DioFactory.setToken(token);

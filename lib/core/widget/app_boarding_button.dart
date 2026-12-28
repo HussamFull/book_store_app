@@ -22,7 +22,6 @@ class AppBoardingButton extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 19.h),
         width: double.infinity,
         alignment: Alignment.center,
-        child: Text(text),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.r),
           color: color,
@@ -33,6 +32,7 @@ class AppBoardingButton extends StatelessWidget {
                 : AppColor.dark,
           ),
         ),
+        child: Text(text),
       ),
     );
   }

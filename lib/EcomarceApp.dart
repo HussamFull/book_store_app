@@ -1,7 +1,6 @@
 import 'package:book_store_app/core/routing/app_router.dart';
 import 'package:book_store_app/core/routing/routes.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
