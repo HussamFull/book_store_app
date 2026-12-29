@@ -78,6 +78,9 @@ class AuthCubit extends Cubit<AuthState> {
     });
   }
 
+  // Cubit state  ==> Repo {Server}   ==> Cubit auth/// ==> UI
+
+
   // Reset Password
 Future<void>resetPassword({required String email , required String newPassword})async{
     emit(ResetPasswordLoadingState());

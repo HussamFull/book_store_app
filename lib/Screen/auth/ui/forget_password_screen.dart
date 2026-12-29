@@ -1,11 +1,15 @@
 import 'package:book_store_app/Screen/auth/cubit/cubit/auth_cubit.dart';
 import 'package:book_store_app/Screen/auth/ui/login_screen.dart';
 import 'package:book_store_app/core/widget/app_boarding_button.dart';
+import 'package:book_store_app/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_color.dart';
+
+// 25 .2
 
 class ForgetPasswordScreen extends StatefulWidget {
   const ForgetPasswordScreen({super.key});
@@ -39,7 +43,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      "Forget Password ? ",
+                      LocaleKeys.forgot_password.tr(),
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 32,
@@ -49,7 +53,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     ),
                     SizedBox(height: 12),
                     Text(
-                      "Don't worry! It occurs. Please enter the email address linked with your account.",
+                      LocaleKeys.dont_worry_it_occurs.tr(),
                       style: TextStyle(
                         fontWeight: FontWeight.w400,
                         fontSize: 15,
@@ -57,10 +61,11 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                       ),
                     ),
                     SizedBox(height: 30),
+
                     TextFormField(
                       controller: emailController,
                       decoration: InputDecoration(
-                        hintText: "enter your email",
+                        hintText: LocaleKeys.enter_your_email.tr(),
                         hintStyle: TextStyle(
                           color: AppColor.gray,
                           fontSize: 14,
@@ -96,9 +101,10 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                           ),
                         ),
                       ),
+
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return "plz enter your email ";
+                          return LocaleKeys.plz_enter_your_email.tr();
                         }
                         return null;
                       },
@@ -115,22 +121,24 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                             ),
                           )
                         : AppBoardingButton(
-                            text: "send code ",
+                            text: LocaleKeys.send_code.tr(),
                             color: AppColor.mainColor,
                             onTap: sendCode,
                           ),
+
                     SizedBox(height: 240),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          "Remember Password",
+                          LocaleKeys.remember_password.tr(),
                           style: TextStyle(
                             color: AppColor.dark,
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
+                        // Navigation to Login Screen   GestureDetector  == inkWell
                         GestureDetector(
                           onTap: () {
                             Navigator.pushReplacement(
@@ -139,7 +147,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                             );
                           },
                           child: Text(
-                            "login",
+                            LocaleKeys.login.tr(),
                             style: TextStyle(
                               color: AppColor.mainColor,
                               fontSize: 13,

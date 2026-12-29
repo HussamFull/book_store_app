@@ -20,6 +20,7 @@ final class AuthErrorState extends AuthState {
   AuthErrorState(this.errorMessage);
 }
 
+// forget password
 final class ForgetPasswordLoadingState extends AuthState{}
 final class ForgetPasswordSuccessState extends AuthState{
   final String msg;
@@ -31,18 +32,20 @@ final class ForgetPasswordErrorState extends AuthState{
 
 }
 
+// verify reset code
 final class verifyResetCodeLoading extends AuthState{}
 final class verifyResetCodeSuccess extends AuthState{
   final String status ;
   verifyResetCodeSuccess(this.status);
-
 }
 final class verifyResetCodeError extends AuthState{
   final String errorMsg ;
   verifyResetCodeError(this.errorMsg);
-
 }
 
+
+
+// reset password
 final class ResetPasswordLoadingState extends AuthState{}
 final class ResetPasswordSuccessState extends AuthState{
   final String token ;
@@ -52,3 +55,5 @@ final class ResetPasswordError extends AuthState{
   final String errorMsg ;
   ResetPasswordError(this.errorMsg);
 }
+
+// Cubit state///  ==> Repo {Server} ==> Cubit ==> UI

@@ -69,7 +69,7 @@ class AuthRepo {
 // Repo {Server } ==> Cubit ==> UI 
 
 
-//
+// Forget Password 
   static Future<ApiResult<String>> forgetPassword({
     required String email,
   }) async {
@@ -93,14 +93,17 @@ class AuthRepo {
     }
   }
 
+
+// verify reset code
   static Future<ApiResult<String>>verifyResetCode({required String resetCode})async{
     try{
       final response=await DioFactory.dio!.post(
-        ApiConstant.verifyResetCode,
+        ApiConstant.verifyResetCode, 
         data: {
           "resetCode":resetCode
         }
       );
+      //  
       final String status=response.data['status']?.toString()??"Success";
       return ApiResult.success(status);
 
@@ -108,12 +111,13 @@ class AuthRepo {
       final message=e.response?.data?['message']??e.message??"invalid code";
       return ApiResult.error(message);
     }
-
-
     catch(e){
       return ApiResult.error(e.toString());
     }
   }
+
+// Cubit state  ==> Repo {Server}///   ==> Cubit ==> UI
+  // reset password
   static Future<ApiResult<String>> resetPassword({
     required String email,
     required String newPassword
@@ -124,8 +128,7 @@ class AuthRepo {
         data: {
           "email":email,
           "newPassword":newPassword
-        }
-      );
+        });
       final String token=response.data['token'];
       return ApiResult.success(token);
 
@@ -133,11 +136,6 @@ class AuthRepo {
       final message=e.response?.data?['message'] ??e.message ??"failed reset password";
      return ApiResult.error(message);
     }
-
-
     catch(e){
  return ApiResult.error(e.toString());
-    }
-  }
-
-}
+    }}}
